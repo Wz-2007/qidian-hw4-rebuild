@@ -4,6 +4,9 @@
 
 本仓库不是从零训练模型，而是在 MIT 开源项目 `Kisketch/rm-autoaim` 的固定版本上做增量开发。上游来源和许可证见 [UPSTREAM.md](UPSTREAM.md)。
 
+- 提交仓库（Gitee）：`https://gitee.com/TMB2018-wz/qidian-hw4-rebuild`
+- 同步镜像（GitHub）：`https://github.com/Wz-2007/qidian-hw4-rebuild`
+
 > 如果只想快速运行，直接跳到 [从零运行：照着八步做](#从零运行照着八步做)。
 
 ## 先看结果
@@ -98,7 +101,7 @@ cd ~
 从 GitHub 下载本项目：
 
 ```bash
-git clone https://github.com/Wz-2007/qidian-hw4-rebuild.git
+git clone https://gitee.com/TMB2018-wz/qidian-hw4-rebuild.git
 ```
 
 进入项目目录：
