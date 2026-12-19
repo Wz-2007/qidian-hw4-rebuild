@@ -1,0 +1,78 @@
+name: Render homework demo
+
+on:
+  push:
+    branches: [main, feat/**]
+    paths:
+      - apps/qidian_effect_demo.cpp
+      - include/autoaim/detector.hpp
+      - src/detector.cpp
+      - video/target.mp4
+      - .github/workflows/render-demo.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopencv-dev ffmpeg
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)"
+
+      - name: Render corrected video
+        run: |
+          ./build/qidian_effect_demo video/target.mp4 \
+            --snapshot-frame 172 \
+            --snapshot docs/preview.png \
+            --out docs/demo.avi | tee render.log
+          ffmpeg -y -i docs/demo.avi \
+            -c:v libx264 -preset medium -crf 20 \
+            -pix_fmt yuv420p -movflags +faststart \
+            docs/demo.mp4
+
+      - name: Publish render summary
+        run: |
+          {
+            echo '### Homework demo render summary'
+            echo '```text'
+            cat render.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload rendered files
+        uses: actions/upload-artifact@v4
+        with:
+          name: qidian-hw4-rendered-demo
+          path: |
+            docs/demo.avi
+            docs/demo.mp4
+            docs/preview.png
+          if-no-files-found: error
+
+      - name: Commit rendered results on feature branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/demo.avi docs/demo.mp4 docs/preview.png
+          if git diff --cached --quiet; then
+            echo "Rendered demo is already current."
+            exit 0
+          fi
+          git commit -m "chore: update rendered armor tracking demo"
+          git push

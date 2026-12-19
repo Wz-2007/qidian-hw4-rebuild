@@ -1,0 +1,17 @@
+build/
+out/
+out_*/
+*.avi
+!docs/demo.avi
+*.zip
+runs/
+__pycache__/
+*.pyc
+docs/detections/*.avi
+video/output/
+*.mp4
+!video/target.mp4
+!docs/demo.mp4
+
+# local tooling session state
+.omo/
