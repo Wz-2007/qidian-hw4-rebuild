@@ -33,14 +33,14 @@
 
 ```bash
 sudo apt update
-sudo apt install -y build-essential cmake libopencv-dev
+sudo apt install -y build-essential cmake libopencv-dev ffmpeg
 ```
 
 ## 编译
 
 ```bash
-git clone https://github.com/Wz-2007/qidian-hw4-armor-detection.git
-cd qidian-hw4-armor-detection
+git clone https://github.com/Wz-2007/qidian-hw4-rebuild.git
+cd qidian-hw4-rebuild
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j2
 ```
@@ -54,6 +54,15 @@ cmake --build build -j2
   --snapshot-frame 172 \
   --snapshot docs/preview.png \
   --out docs/demo.avi
+```
+
+生成浏览器更易播放的 MP4 版本：
+
+```bash
+ffmpeg -y -i docs/demo.avi \
+  -c:v libx264 -preset medium -crf 20 \
+  -pix_fmt yuv420p -movflags +faststart \
+  docs/demo.mp4
 ```
 
 程序默认针对本作业视频中的蓝色装甲板，并使用实测后的参数：
