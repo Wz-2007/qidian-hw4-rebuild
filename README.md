@@ -254,11 +254,20 @@ ls -lh docs/demo.avi docs/demo.mp4 docs/preview.png
 xdg-open docs/demo.mp4
 ```
 
+如果出现“无法找到处理内容类型 video/mp4 的默认应用程序”，说明当前 Ubuntu 还没有安装视频播放器，和程序运行无关。可以安装 VLC：
+
+```bash
+sudo apt install -y vlc
+vlc docs/demo.mp4
+```
+
 打开预览图：
 
 ```bash
 xdg-open docs/preview.png
 ```
+
+也可以打开 Ubuntu 的文件管理器，进入 `hw4-readme-test/docs`，双击 `demo.mp4` 或 `preview.png` 查看。
 
 ### 六步速查表
 
@@ -290,6 +299,7 @@ ls -lh docs/demo.avi docs/demo.mp4 docs/preview.png
 | `git clone` 网络失败 | 网络不稳定或 GitHub 访问受限 | 换网络后重试；已有仓库时可直接 `git pull` |
 | 运行程序提示找不到可执行文件 | 还没编译成功 | 重新执行第 4、5 步，并确认看到 `Built target qidian_effect_demo` |
 | 画面窗口打不开 | 无桌面环境或不支持弹窗 | 本项目默认不弹窗；仅 `--preview` 会尝试打开实时窗口 |
+| `xdg-open` 提示找不到 `video/mp4` 默认应用 | Ubuntu 未设置视频默认播放器 | `sudo apt install -y vlc`，或从文件管理器双击视频 |
 
 ## 如果还要查看处理过程
 
